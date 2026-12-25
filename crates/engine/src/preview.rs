@@ -192,7 +192,9 @@ impl Default for PreviewPreset {
             play_from: PlayFrom::CurrentTime,
             frame_rate: None,
             skip: 0,
-            resolution: PreviewResolution::Auto,
+            // This fork targets an Intel HD 4400 with 4 GB system RAM; half-size previews
+            // reduce the pixel workload to one quarter while keeping the full-resolution export.
+            resolution: PreviewResolution::Half,
             custom_resolution: 2,
             full_screen: false,
             play_cached_frames: true,
