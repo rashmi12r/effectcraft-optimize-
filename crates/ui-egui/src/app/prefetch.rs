@@ -176,7 +176,7 @@ impl EffectcraftApp {
         } else {
             // Keep workers available for a newly edited viewer frame. Running obsolete
             // background renders cannot be preempted by the priority queue.
-            self.frames_parallelism().saturating_sub(1).min(2) as i64
+            self.frames_parallelism().saturating_sub(1).min(1) as i64
         }
     }
 
@@ -636,7 +636,8 @@ impl EffectcraftApp {
         let scale = frames::render_scale(series.scale, comp.resolution.factor());
         let fit = self.frames_that_fit(comp, scale).min(n);
         // One thread each (`Frames::request_background`), so every frame thread takes one.
-        let slots = self.frames_parallelism().max(1);
+        // Keep idle background rendering to one worker on the 4 GB target PC.
+        let slots = 1;
         let cid = ItemId(series.comp);
         let mut queued = if self.ui.only_cache_active_comp { self.frames.inflight_for(cid) } else { self.frames.inflight() };
         let mut pending = false;
