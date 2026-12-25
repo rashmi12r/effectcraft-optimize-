@@ -27,7 +27,7 @@ page!(General {
     /// English), or a language code from `LANGUAGES`.
     language: String = "system".into(),
     /// Levels of Undo (1–99).
-    undo_levels: u32 = 32,
+    undo_levels: u32 = 12,
     /// Path Point and Handle Size (px).
     path_point_size: u32 = 5,
     show_tool_tips: bool = true,
@@ -101,7 +101,8 @@ page!(Previews {
     /// resolution cache on the first loop. Saved preferences take precedence.
     adaptive_playback: bool = true,
     show_internal_wireframes: bool = false,
-    cache_frames_when_idle: bool = true,
+    /// Don't render and retain idle previews in the background on a 4 GB machine.
+    cache_frames_when_idle: bool = false,
     /// Only Cache Active Composition: render background and prefetch frames only for the active
     /// composition. Switching tabs keeps cached frames, drops the previous tab's queued
     /// non-urgent frames (background and prefetch), and calls off its running non-urgent local
@@ -229,7 +230,9 @@ page!(Disk {
 page!(Memory {
     /// RAM Reserved for Other Applications (GB): EffectCraft's caches share most of the rest
     /// (see [`crate::prefs::Prefs::memory_budget`]).
-    ram_reserved_gb: u32 = 6,
+    /// Reserve 2 GB for Windows, the integrated GPU and other processes on the 4 GB target.
+    /// This leaves EffectCraft a bounded working set instead of the upstream 6 GB default.
+    ram_reserved_gb: u32 = 2,
     reduce_cache_when_low: bool = true,
     /// GPU Frames Rendered at Once (Render Queue): `auto` (from the GPU memory a frame
     /// measured, 1 to 3) or `1`, `2`, `3`. `EFFECTCRAFT_GPU_INFLIGHT` overrides it.
