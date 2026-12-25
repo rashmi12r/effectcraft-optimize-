@@ -108,11 +108,13 @@ page!(Previews {
     /// renders. Off: switching tabs lets already-queued renders finish and passive viewers keep
     /// updating during playback.
     only_cache_active_comp: bool = true,
-    fast_previews: bool = false,
+    /// This fork targets a 4 GB RAM / Intel HD 4400 system: prefer the cheaper preview path.
+    fast_previews: bool = true,
     /// Hold property readouts during preview; active controls still read live values.
     freeze_property_values_during_playback: bool = false,
     /// `faster` or `moreAccurate`.
-    zoom_quality: String = "moreAccurate".into(),
+    /// Nearest-neighbour viewer scaling avoids the extra filtering work on older integrated GPUs.
+    zoom_quality: String = "faster".into(),
     show_gpu_info: bool = false,
     /// The monitor's colour space for View ▸ Use Display Color Management: `srgb` or `p3`.
     display_profile: String = "srgb".into(),
@@ -231,7 +233,8 @@ page!(Memory {
     reduce_cache_when_low: bool = true,
     /// GPU Frames Rendered at Once (Render Queue): `auto` (from the GPU memory a frame
     /// measured, 1 to 3) or `1`, `2`, `3`. `EFFECTCRAFT_GPU_INFLIGHT` overrides it.
-    gpu_frames_in_flight: String = "auto".into(),
+    /// Keep one GPU frame in flight by default on the target Intel HD 4400 integrated GPU.
+    gpu_frames_in_flight: String = "1".into(),
 });
 
 impl Memory {
