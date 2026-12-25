@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build-windows:
@@ -25,10 +25,20 @@ jobs:
       - name: Build EffectCraft
         run: cargo build --release --locked -p effectcraft
 
-      - name: Upload EXE
+      - name: Upload EXE artifact
         uses: actions/upload-artifact@v4
         with:
           name: EffectCraft-Windows-x64
           path: target/release/effectcraft.exe
           if-no-files-found: error
           retention-days: 14
+
+      - name: Publish Windows EXE release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: windows-build-${{ github.run_number }}
+          name: EffectCraft Windows build #${{ github.run_number }}
+          prerelease: true
+          generate_release_notes: true
+          files: target/release/effectcraft.exe
+          fail_on_unmatched_files: true
